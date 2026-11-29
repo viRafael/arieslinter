@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AriesLinter: detecção de test smells em Java, enquanto você digita</title>
+<meta name="description" content="O AriesLinter aponta 17 test smells em código de teste Java enquanto você digita, no VS Code, no IntelliJ e em qualquer editor que rode o Checkstyle. Código aberto, de pesquisa da UFBA.">
+<link rel="canonical" href="https://virafael.github.io/arieslinter/pt/">
+<link rel="alternate" hreflang="en" href="https://virafael.github.io/arieslinter/">
+<link rel="alternate" hreflang="pt-BR" href="https://virafael.github.io/arieslinter/pt/">
+<link rel="alternate" hreflang="x-default" href="https://virafael.github.io/arieslinter/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AriesLinter: detecção de test smells em Java, enquanto você digita">
+<meta property="og:description" content="O AriesLinter aponta 17 test smells em código de teste Java enquanto você digita, no VS Code, no IntelliJ e em qualquer editor que rode o Checkstyle. Código aberto, de pesquisa da UFBA.">
+<meta property="og:url" content="https://virafael.github.io/arieslinter/pt/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://virafael.github.io/arieslinter/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#140e0a">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=4cbc26df">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');
+try{var s=localStorage.getItem('aries-theme');if(s==='light'||s==='dark')d.setAttribute('data-theme',s);}catch(e){}
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matches)d.classList.add('motion-ok');})();
+</script>
+</head>
+<body data-l-copied="Copiado" data-l-copy="Copiar" data-l-problems="{n} problemas">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="./" aria-label="AriesLinter"><svg class="logo-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M9.5 21.5 16 8l6.5 13.5" fill="none" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 26.2q2-3 4 0t4 0 4 0 4 0" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"/></svg><span>AriesLinter</span></a>
+    <nav class="nav-links" id="nav-links" aria-label="Principal">
+      <a href="#smells">Smells</a>
+      <a href="#install">Instalar</a>
+      <a href="#research">Pesquisa</a>
+      <a href="https://github.com/viRafael/arieslinter" rel="noopener">GitHub <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
+    <div class="nav-tools">
+      <a class="tool lang" href="../" hreflang="en" lang="en" title="English">EN</a>
+      <button class="tool theme" type="button" data-theme-toggle aria-label="Trocar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M4.5 15.5l1.4-1.4M14.1 5.9l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <button class="tool menu" type="button" data-menu aria-expanded="false" aria-controls="nav-links"><span class="menu-bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 id="h1" class="enter" style="--d:0ms">Pegue <span class="sq">test smells</span> enquanto escreve.</h1>
+      <p class="lede enter" style="--d:90ms">O AriesLinter aponta 17 tipos de test smells nos seus testes Java enquanto você digita, no VS Code, no IntelliJ e em qualquer editor que rode o Checkstyle. Sem rodar os testes. Sem etapa de análise separada.</p>
+      <div class="actions enter" style="--d:170ms">
+        <a class="btn btn-primary" href="#install">Instalar <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/viRafael/arieslinter" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.76-3.66 3.96.29.25.54.74.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2"/></svg> Ver no GitHub</a>
+      </div>
+      <ul class="facts enter" style="--d:230ms"><li>Código aberto, MIT</li><li>Java 11 ou superior</li><li>Construído sobre o Checkstyle</li></ul>
+      <p class="rline enter" style="--d:280ms">De pesquisa na UFBA: <a href="#research">SBES 2025 e SBES CTIC 2026 (menção honrosa)</a></p>
+    </div>
+    <div class="hero-ed enter" style="--d:140ms"><div class="editor" data-editor role="img" aria-label="Exemplo de teste Java com cinco test smells sublinhados e listados em um painel de problemas">
+  <div class="ed-bar"><span class="ed-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ed-tab">UserServiceTest.java</span><span class="ed-ex">exemplo</span></div>
+  <pre class="ed-code" aria-hidden="true"><code><span class="line"><span class="ln" aria-hidden="true">1</span><span class="tx"><span class="kw">class</span> <span class="ty">UserServiceTest</span> {</span></span><span class="line"><span class="ln" aria-hidden="true">2</span><span class="tx"></span></span><span class="line"><span class="ln" aria-hidden="true">3</span><span class="tx">    <span class="an">@Test</span></span></span><span class="line"><span class="ln" aria-hidden="true">4</span><span class="tx">    <span class="kw">void</span> <span class="fn">loginKeepsSession</span>() <span class="kw">throws</span> <span class="ty">Exception</span> {</span></span><span class="line"><span class="ln" aria-hidden="true">5</span><span class="tx">        <span class="ty">File</span> users = <span class="sq" data-p="mg"><span class="kw">new</span> <span class="ty">File</span>(<span class="st">"data/users.csv"</span>)</span>;</span></span><span class="line"><span class="ln" aria-hidden="true">6</span><span class="tx">        <span class="sq" data-p="st">Thread.sleep</span>(<span class="sq" data-p="mn"><span class="nu">500</span></span>);</span></span><span class="line"><span class="ln" aria-hidden="true">7</span><span class="tx">        <span class="sq" data-p="rp">System.out.println</span>(<span class="st">"logged in"</span>);</span></span><span class="line"><span class="ln" aria-hidden="true">8</span><span class="tx">        <span class="sq" data-p="ra">assertTrue(<span class="kw">true</span>)</span>;</span></span><span class="line"><span class="ln" aria-hidden="true">9</span><span class="tx">    }</span></span><span class="line"><span class="ln" aria-hidden="true">10</span><span class="tx">}</span></span></code></pre>
+  <div class="ed-prob" aria-hidden="true">
+    <div class="ed-ph"><span>Problemas</span><span class="ed-count" data-count>5 problemas</span></div>
+    <ul><li data-p="mg"><span class="pi"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.8 14.6 13H1.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.4v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="pt"><b>Mystery Guest:</b> Test instantiates external resource 'File', use mocks or in-memory alternatives instead.</span><span class="pl">UserServiceTest.java:5</span></li>
+<li data-p="st"><span class="pi"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.8 14.6 13H1.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.4v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="pt"><b>Sleepy Test</b> detected: never use 'sleep' in tests.</span><span class="pl">UserServiceTest.java:6</span></li>
+<li data-p="mn"><span class="pi"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.8 14.6 13H1.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.4v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="pt"><b>Magic number</b> detected: use a variable with a self-explanatory name instead of the number</span><span class="pl">UserServiceTest.java:6</span></li>
+<li data-p="rp"><span class="pi"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.8 14.6 13H1.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.4v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="pt"><b>Redundant Print</b> detected: method 'println', remove it</span><span class="pl">UserServiceTest.java:7</span></li>
+<li data-p="ra"><span class="pi"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.8 14.6 13H1.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.4v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="pt"><b>Redundant Assertion:</b> 'assertTrue' compares identical values, remove it.</span><span class="pl">UserServiceTest.java:8</span></li></ul>
+  </div>
+</div></div>
+  </div>
+</section>
+<section class="sec how" id="how" aria-labelledby="how-h">
+  <div class="wrap how-grid">
+    <div>
+      <h2 id="how-h">Feedback enquanto você digita, não depois do commit.</h2>
+      <p class="sec-p">Ferramentas como tsDetect e JNose analisam código que já foi escrito, em uma etapa separada. O RAIDE roda no Eclipse e cobre dois smells. O AriesLinter reporta pela integração com o Checkstyle que o seu editor já tem, então o smell aparece na linha que você está digitando.</p>
+      <ul class="plain"><li>Nenhuma mudança no código de produção.</li><li>Sem executar testes: ele lê a árvore sintática.</li></ul>
+    </div>
+    <div class="tracks">
+      <div class="track track-a"><div class="track-h"><b>Depois do fato</b><span>tsDetect, JNose</span></div><ol><li>Escrever o teste</li><li>Commit</li><li>Rodar a ferramenta</li><li>Ler o relatório</li><li>Refatorar</li></ol></div>
+      <div class="track track-b"><div class="track-h"><b>Enquanto você escreve</b><span>AriesLinter</span></div><ol><li>Escrever o teste, o smell fica sublinhado</li><li>Corrigir</li><li>Commit</li></ol></div>
+    </div>
+  </div>
+</section>
+<section class="sec smells" id="smells" aria-labelledby="sm-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="sm-h">Os 17 smells que ele detecta.</h2><p class="sec-p">Escolha um para ver um teste com o smell, uma versão mais limpa e como o detector se saiu nele.</p></div>
+    <div class="catalog">
+      <div class="rail" role="tablist" aria-orientation="vertical" aria-label="Os 17 smells que ele detecta."><div class="rail-g" role="presentation"><span class="rail-gh">Asserções</span><a class="rail-i" role="tab" id="tab-ar" href="#smell-ar" aria-controls="smell-ar" aria-selected="true" tabindex="0">Assertion Roulette</a><a class="rail-i" role="tab" id="tab-da" href="#smell-da" aria-controls="smell-da" aria-selected="false" tabindex="-1">Duplicate Assert</a><a class="rail-i" role="tab" id="tab-mn" href="#smell-mn" aria-controls="smell-mn" aria-selected="false" tabindex="-1">Magic Number</a><a class="rail-i" role="tab" id="tab-ra" href="#smell-ra" aria-controls="smell-ra" aria-selected="false" tabindex="-1">Redundant Assertion</a><a class="rail-i" role="tab" id="tab-se" href="#smell-se" aria-controls="smell-se" aria-selected="false" tabindex="-1">Sensitive Equality</a><a class="rail-i" role="tab" id="tab-ut" href="#smell-ut" aria-controls="smell-ut" aria-selected="false" tabindex="-1">Unknown Test</a></div><div class="rail-g" role="presentation"><span class="rail-gh">Estrutura do teste</span><a class="rail-i" role="tab" id="tab-ctl" href="#smell-ctl" aria-controls="smell-ctl" aria-selected="false" tabindex="-1">Conditional Test Logic</a><a class="rail-i" role="tab" id="tab-eh" href="#smell-eh" aria-controls="smell-eh" aria-selected="false" tabindex="-1">Exception Handling</a><a class="rail-i" role="tab" id="tab-et" href="#smell-et" aria-controls="smell-et" aria-selected="false" tabindex="-1">Empty Test</a><a class="rail-i" role="tab" id="tab-igt" href="#smell-igt" aria-controls="smell-igt" aria-selected="false" tabindex="-1">Ignored Test</a><a class="rail-i" role="tab" id="tab-vt" href="#smell-vt" aria-controls="smell-vt" aria-selected="false" tabindex="-1">Verbose Test</a><a class="rail-i" role="tab" id="tab-rp" href="#smell-rp" aria-controls="smell-rp" aria-selected="false" tabindex="-1">Redundant Print</a></div><div class="rail-g" role="presentation"><span class="rail-gh">Fixture e preparação</span><a class="rail-i" role="tab" id="tab-ci" href="#smell-ci" aria-controls="smell-ci" aria-selected="false" tabindex="-1">Constructor Initialization</a><a class="rail-i" role="tab" id="tab-gf" href="#smell-gf" aria-controls="smell-gf" aria-selected="false" tabindex="-1">General Fixture</a></div><div class="rail-g" role="presentation"><span class="rail-gh">Recursos e tempo</span><a class="rail-i" role="tab" id="tab-mg" href="#smell-mg" aria-controls="smell-mg" aria-selected="false" tabindex="-1">Mystery Guest</a><a class="rail-i" role="tab" id="tab-ro" href="#smell-ro" aria-controls="smell-ro" aria-selected="false" tabindex="-1">Resource Optimism</a><a class="rail-i" role="tab" id="tab-st" href="#smell-st" aria-controls="smell-st" aria-selected="false" tabindex="-1">Sleepy Test</a></div></div>
+      <div class="panels"><article class="smell" id="smell-ar" role="tabpanel" aria-labelledby="tab-ar">
+  <div class="sm-head"><h3>Assertion Roulette</h3><span class="sm-grp">Asserções</span></div>
+  <p class="sm-desc">Várias asserções no mesmo teste sem mensagem de falha. Quando o teste quebra, não dá para saber qual asserção falhou.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code>assertEquals(<span class="st">"PAID"</span>, order.status());
+assertTrue(order.isShipped());
+assertNotNull(order.id());</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code>assertEquals(<span class="st">"PAID"</span>, order.status(), <span class="st">"order status"</span>);
+assertTrue(order.isShipped(), <span class="st">"order shipped"</span>);
+assertNotNull(order.id(), <span class="st">"order id"</span>);</code></pre></figure>
+  </div>
+  <p class="sm-note">Limite conhecido: uma mensagem que não é literal (variável, chamada de método) é contada como ausente.</p>
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-da" role="tabpanel" aria-labelledby="tab-da">
+  <div class="sm-head"><h3>Duplicate Assert</h3><span class="sm-grp">Asserções</span></div>
+  <p class="sm-desc">A mesma asserção, com os mesmos parâmetros, repetida dentro de um teste.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code>assertEquals(<span class="st">"ana"</span>, user.name(), <span class="st">"name"</span>);
+assertEquals(<span class="st">"ana"</span>, user.name(), <span class="st">"name"</span>);</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code>assertEquals(<span class="st">"ana"</span>, user.name(), <span class="st">"name"</span>);
+assertEquals(<span class="st">"ana@mail.test"</span>, user.email(), <span class="st">"email"</span>);</code></pre></figure>
+  </div>
+  
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-mn" role="tabpanel" aria-labelledby="tab-mn">
+  <div class="sm-head"><h3>Magic Number</h3><span class="sm-grp">Asserções</span></div>
+  <p class="sm-desc">Um literal numérico dentro de uma asserção que não diz por que aquele número é o esperado.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code>assertEquals(<span class="nu">86400</span>, session.ttlSeconds(), <span class="st">"ttl"</span>);</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code><span class="kw">private</span> <span class="kw">static</span> <span class="kw">final</span> <span class="kw">int</span> <span class="ty">ONE_DAY_SECONDS</span> = <span class="nu">86400</span>;
+
+assertEquals(<span class="ty">ONE_DAY_SECONDS</span>, session.ttlSeconds(), <span class="st">"ttl"</span>);</code></pre></figure>
+  </div>
+  <p class="sm-note">Limite conhecido: também sinaliza 0 e 1, que muitas vezes estão corretos.</p>
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-ra" role="tabpanel" aria-labelledby="tab-ra">
+  <div class="sm-head"><h3>Redundant Assertion</h3><span class="sm-grp">Asserções</span></div>
+  <p class="sm-desc">Uma asserção que sempre passa ou sempre falha, como comparar valores idênticos.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code>assertTrue(<span class="kw">true</span>);
+assertEquals(user, user);</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code>assertTrue(result.isOk(), <span class="st">"login result"</span>);</code></pre></figure>
+  </div>
+  
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-se" role="tabpanel" aria-labelledby="tab-se">
+  <div class="sm-head"><h3>Sensitive Equality</h3><span class="sm-grp">Asserções</span></div>
+  <p class="sm-desc">Comparar objetos por meio de toString(). Qualquer mudança na representação em texto quebra o teste.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code>assertEquals(<span class="st">"User{name=ana}"</span>, user.toString(), <span class="st">"user"</span>);</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code>assertEquals(expectedUser, user, <span class="st">"user"</span>);</code></pre></figure>
+  </div>
+  
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-ut" role="tabpanel" aria-labelledby="tab-ut">
+  <div class="sm-head"><h3>Unknown Test</h3><span class="sm-grp">Asserções</span></div>
+  <p class="sm-desc">Um teste sem nenhuma asserção. O JUnit o marca como aprovado aconteça o que acontecer.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code><span class="an">@Test</span>
+<span class="kw">void</span> syncsAccounts() {
+    service.sync();
+}</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code><span class="an">@Test</span>
+<span class="kw">void</span> syncsAccounts() {
+    service.sync();
+    assertTrue(service.isInSync(), <span class="st">"in sync"</span>);
+}</code></pre></figure>
+  </div>
+  
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-ctl" role="tabpanel" aria-labelledby="tab-ctl">
+  <div class="sm-head"><h3>Conditional Test Logic</h3><span class="sm-grp">Estrutura do teste</span></div>
+  <p class="sm-desc">if, switch, for ou while dentro de um teste. Um teste deve rodar em linha reta, sem ramificações.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code><span class="kw">for</span> (<span class="ty">Item</span> item : cart.items()) {
+    <span class="kw">if</span> (item.isTaxable()) {
+        assertTrue(item.hasTax(), <span class="st">"tax"</span>);
+    }
+}</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code><span class="an">@Test</span>
+<span class="kw">void</span> taxableItemHasTax() {
+    assertTrue(taxableItem.hasTax(), <span class="st">"tax"</span>);
+}</code></pre></figure>
+  </div>
+  
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-eh" role="tabpanel" aria-labelledby="tab-eh">
+  <div class="sm-head"><h3>Exception Handling</h3><span class="sm-grp">Estrutura do teste</span></div>
+  <p class="sm-desc">try, catch ou throw dentro de um teste, de modo que passar ou falhar depende de uma exceção e não do framework.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code><span class="kw">try</span> {
+    parser.parse(<span class="st">"x"</span>);
+    fail(<span class="st">"expected an error"</span>);
+} <span class="kw">catch</span> (<span class="ty">ParseException</span> e) {
+}</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code>assertThrows(<span class="ty">ParseException</span>.<span class="kw">class</span>, () -&gt; parser.parse(<span class="st">"x"</span>));</code></pre></figure>
+  </div>
+  
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-et" role="tabpanel" aria-labelledby="tab-et">
+  <div class="sm-head"><h3>Empty Test</h3><span class="sm-grp">Estrutura do teste</span></div>
+  <p class="sm-desc">Um método de teste sem nenhum comando executável. Ele passa e não prova nada.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code><span class="an">@Test</span>
+<span class="kw">void</span> refundsOrder() {
+}</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code><span class="an">@Test</span>
+<span class="kw">void</span> refundsOrder() {
+    order.refund();
+    assertTrue(order.isRefunded(), <span class="st">"refunded"</span>);
+}</code></pre></figure>
+  </div>
+  
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-igt" role="tabpanel" aria-labelledby="tab-igt">
+  <div class="sm-head"><h3>Ignored Test</h3><span class="sm-grp">Estrutura do teste</span></div>
+  <p class="sm-desc">Um teste desligado com @Ignore. Ele continua na suíte e nunca roda.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code><span class="an">@Ignore</span>
+<span class="an">@Test</span>
+<span class="kw">void</span> legacyCheckout() {
+    <span class="cm">// ...</span>
+}</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code><span class="cm">// Fix the test, or delete it.</span>
+<span class="an">@Test</span>
+<span class="kw">void</span> legacyCheckout() {
+    <span class="cm">// ...</span>
+}</code></pre></figure>
+  </div>
+  <p class="sm-note">Limite conhecido: só o @Ignore do JUnit 4 é detectado. O @Disabled do JUnit 5 não é.</p>
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-vt" role="tabpanel" aria-labelledby="tab-vt">
+  <div class="sm-head"><h3>Verbose Test</h3><span class="sm-grp">Estrutura do teste</span></div>
+  <p class="sm-desc">Um método de teste com mais de 30 linhas. Testes longos são difíceis de ler e escondem o que verificam.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code><span class="an">@Test</span>
+<span class="kw">void</span> checkout() {
+    <span class="cm">// 30+ lines of setup,</span>
+    <span class="cm">// actions and checks</span>
+    <span class="cm">// all in one method</span>
+}</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code><span class="an">@Test</span>
+<span class="kw">void</span> checkout() {
+    <span class="ty">Cart</span> cart = cartWithTwoBooks();
+    <span class="ty">Receipt</span> receipt = pay(cart);
+    assertPaid(receipt);
+}</code></pre></figure>
+  </div>
+  <p class="sm-note">Limite conhecido: o limite de 30 linhas é fixo e não pode ser configurado.</p>
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-rp" role="tabpanel" aria-labelledby="tab-rp">
+  <div class="sm-head"><h3>Redundant Print</h3><span class="sm-grp">Estrutura do teste</span></div>
+  <p class="sm-desc">Comandos de impressão esquecidos num teste. Poluem o console e não verificam nada.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code><span class="ty">System</span>.out.println(<span class="st">"result = "</span> + result);
+assertTrue(result.isOk(), <span class="st">"result"</span>);</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code>assertTrue(result.isOk(), <span class="st">"result"</span>);</code></pre></figure>
+  </div>
+  
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>6 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-ci" role="tabpanel" aria-labelledby="tab-ci">
+  <div class="sm-head"><h3>Constructor Initialization</h3><span class="sm-grp">Fixture e preparação</span></div>
+  <p class="sm-desc">Uma classe de teste com construtor. Prepare os campos em um método setUp.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code><span class="kw">class</span> <span class="ty">CartTest</span> {
+    <span class="kw">private</span> <span class="ty">Cart</span> cart;
+
+    <span class="ty">CartTest</span>() {
+        cart = <span class="kw">new</span> <span class="ty">Cart</span>();
+    }
+}</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code><span class="kw">class</span> <span class="ty">CartTest</span> {
+    <span class="kw">private</span> <span class="ty">Cart</span> cart;
+
+    <span class="an">@BeforeEach</span>
+    <span class="kw">void</span> setUp() {
+        cart = <span class="kw">new</span> <span class="ty">Cart</span>();
+    }
+}</code></pre></figure>
+  </div>
+  
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-gf" role="tabpanel" aria-labelledby="tab-gf">
+  <div class="sm-head"><h3>General Fixture</h3><span class="sm-grp">Fixture e preparação</span></div>
+  <p class="sm-desc">O setUp cria campos que alguns testes nunca usam. A fixture compartilhada é geral demais.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code><span class="an">@BeforeEach</span>
+<span class="kw">void</span> setUp() {
+    db = <span class="kw">new</span> <span class="ty">FakeDb</span>();
+    mailer = <span class="kw">new</span> <span class="ty">FakeMailer</span>(); <span class="cm">// 1 of 4 tests</span>
+}</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code><span class="an">@BeforeEach</span>
+<span class="kw">void</span> setUp() {
+    db = <span class="kw">new</span> <span class="ty">FakeDb</span>();
+}
+
+<span class="an">@Test</span>
+<span class="kw">void</span> sendsReceipt() {
+    mailer = <span class="kw">new</span> <span class="ty">FakeMailer</span>();
+    <span class="cm">// ...</span>
+}</code></pre></figure>
+  </div>
+  
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-mg" role="tabpanel" aria-labelledby="tab-mg">
+  <div class="sm-head"><h3>Mystery Guest</h3><span class="sm-grp">Recursos e tempo</span></div>
+  <p class="sm-desc">Um teste que depende de um recurso externo, como arquivo, banco de dados ou rede, que o próprio teste não mostra.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code><span class="ty">File</span> users = <span class="kw">new</span> <span class="ty">File</span>(<span class="st">"data/users.csv"</span>);
+<span class="ty">List</span>&lt;<span class="ty">User</span>&gt; list = loader.load(users);</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code><span class="ty">List</span>&lt;<span class="ty">User</span>&gt; list = loader.parse(<span class="st">"ana,ana@mail.test"</span>);</code></pre></figure>
+  </div>
+  <p class="sm-note">O único erro da avaliação: uma instância de Mystery Guest não foi detectada (recall 0,90). Também sinaliza @TempDir.</p>
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="dd-warn">0,90</dd></div>
+    <div><dt>F1</dt><dd>0,95</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-ro" role="tabpanel" aria-labelledby="tab-ro">
+  <div class="sm-head"><h3>Resource Optimism</h3><span class="sm-grp">Recursos e tempo</span></div>
+  <p class="sm-desc">Usar um arquivo ou recurso externo sem antes verificar se ele existe.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code><span class="ty">File</span> config = <span class="kw">new</span> <span class="ty">File</span>(<span class="st">"app.properties"</span>);
+settings.load(config);</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code><span class="ty">File</span> config = <span class="kw">new</span> <span class="ty">File</span>(<span class="st">"app.properties"</span>);
+assumeTrue(config.exists(), <span class="st">"config present"</span>);
+settings.load(config);</code></pre></figure>
+  </div>
+  
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><article class="smell" id="smell-st" role="tabpanel" aria-labelledby="tab-st">
+  <div class="sm-head"><h3>Sleepy Test</h3><span class="sm-grp">Recursos e tempo</span></div>
+  <p class="sm-desc">Thread.sleep() dentro de um teste. Deixa a suíte lenta e faz o resultado depender do tempo.</p>
+  <div class="pair">
+    <figure class="ex ex-bad"><figcaption>Com o smell</figcaption><pre><code><span class="ty">Thread</span>.sleep(<span class="nu">2000</span>);
+assertTrue(queue.isEmpty(), <span class="st">"drained"</span>);</code></pre></figure>
+    <figure class="ex ex-good"><figcaption>Sem o smell</figcaption><pre><code>await().until(queue::isEmpty);</code></pre></figure>
+  </div>
+  
+  <dl class="score">
+    <div><dt>Precisão</dt><dd>1,00</dd></div>
+    <div><dt>Recall</dt><dd class="">1,00</dd></div>
+    <div><dt>F1</dt><dd>1,00</dd></div>
+    <div class="score-note"><dd>10 métodos de teste com o smell e 10 sem, rotulados por três pesquisadores.</dd></div>
+  </dl>
+</article><p class="src">Fonte: Tabela 1 do artigo do CTIC 2026.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec install" id="install" aria-labelledby="in-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="in-h">Instale em três passos.</h2><p class="sec-p">O instalador encontra seus editores, baixa os JARs do AriesLinter e do Checkstyle (com SHA-256 verificado), escreve o checkstyle.xml, configura o editor e termina rodando o Checkstyle em um arquivo de exemplo para provar que as verificações funcionam.</p></div>
+    <div class="in-grid">
+      <div class="in-steps" data-os="unix">
+        <div class="os-tabs" role="tablist" aria-label="OS">
+          <button type="button" role="tab" id="os-unix" data-os-tab="unix" aria-selected="true" aria-controls="steps">Linux e macOS</button>
+          <button type="button" role="tab" id="os-win" data-os-tab="win" aria-selected="false" tabindex="-1" aria-controls="steps">Windows</button>
+        </div>
+        <ol class="steps" id="steps" role="tabpanel">
+          <li><h3>Baixe o instalador</h3><div class="os-p" data-os="unix"><div class="code"><pre><code>curl -sSL -o install.py https://raw.githubusercontent.com/viRafael/arieslinter/main/install.py</code></pre><button class="copy" type="button" data-copy aria-label="Copiar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.6a1.6 1.6 0 0 0-1.6 1.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-l">Copiar</span></button></div></div><div class="os-p" data-os="win"><div class="code"><pre><code>curl.exe -sSL -o install.py https://raw.githubusercontent.com/viRafael/arieslinter/main/install.py</code></pre><button class="copy" type="button" data-copy aria-label="Copiar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.6a1.6 1.6 0 0 0-1.6 1.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-l">Copiar</span></button></div></div></li>
+          <li><h3>Leia o script</h3><p>Ele só se comunica com o GitHub, e cada arquivo que ele baixa é fixado por SHA-256. Leia antes de executar. <a class="link" href="https://github.com/viRafael/arieslinter/blob/main/install.py" rel="noopener">Abrir o install.py no GitHub <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></li>
+          <li><h3>Execute</h3><div class="os-p" data-os="unix"><div class="code"><pre><code>python3 install.py</code></pre><button class="copy" type="button" data-copy aria-label="Copiar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.6a1.6 1.6 0 0 0-1.6 1.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-l">Copiar</span></button></div></div><div class="os-p" data-os="win"><div class="code"><pre><code>py install.py</code></pre><button class="copy" type="button" data-copy aria-label="Copiar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.6a1.6 1.6 0 0 0-1.6 1.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-l">Copiar</span></button></div></div>
+            <p class="step-sub">Ou pule as perguntas:</p><div class="os-p" data-os="unix"><div class="code"><pre><code>python3 install.py --project /path/to/project --ide code,cursor --yes</code></pre><button class="copy" type="button" data-copy aria-label="Copiar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.6a1.6 1.6 0 0 0-1.6 1.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-l">Copiar</span></button></div></div><div class="os-p" data-os="win"><div class="code"><pre><code>py install.py --project C:\path\to\project --ide code,cursor --yes</code></pre><button class="copy" type="button" data-copy aria-label="Copiar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.6a1.6 1.6 0 0 0-1.6 1.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-l">Copiar</span></button></div></div></li>
+        </ol>
+      </div>
+      <aside class="in-side">
+        <p class="req">Precisa de Java 11 ou superior. O Python 3.8 ou superior é só para o instalador.</p>
+        <h3>Funciona em</h3>
+        <ul class="chips"><li>VS Code</li><li>VS Code Insiders</li><li>VSCodium</li><li>Cursor</li><li>Windsurf</li><li>Antigravity</li><li>IntelliJ IDEA</li></ul>
+        <p class="muted">e em qualquer outra coisa que rode o Checkstyle com módulos de terceiros, inclusive CI.</p>
+        <details class="cli"><summary>Linha de comando e CI</summary><div class="code"><pre><code>java -cp checkstyle-10.23.1-all.jar:arieslinter-1.0.jar \
+  com.puppycrawl.tools.checkstyle.Main -c checkstyle.xml src/test</code></pre><button class="copy" type="button" data-copy aria-label="Copiar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.6a1.6 1.6 0 0 0-1.6 1.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-l">Copiar</span></button></div><p class="muted">No Windows, use ; no lugar de : no class path. A instalação manual com Maven e as configurações por editor estão no README. <a class="link" href="https://github.com/viRafael/arieslinter" rel="noopener">GitHub <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></details>
+        <p class="honest">A instalação foi o resultado mais fraco do nosso estudo: 35,3% dos participantes a acharam fácil. Se algo falhar, <a href="https://github.com/viRafael/arieslinter/issues">abra uma issue</a>.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="sec research" id="research" aria-labelledby="re-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="re-h">Feito em um laboratório de pesquisa, medido às claras.</h2><p class="sec-p">O AriesLinter nasceu de um projeto de iniciação científica na UFBA, com bolsa PIBIC/CNPq. Dois artigos o descrevem, e os dados são públicos.</p></div>
+    <div class="papers">
+      <article class="paper">
+        <p class="paper-v">SBES CTIC 2026, CBSoft 2026, São Paulo. Menção honrosa</p>
+        <h3>From Reactive to Preventive: Real-Time Test Smell Avoidance with Linting</h3>
+        <p class="paper-a">Rafael Rocha, Tassio Virginio, Ivan Machado</p>
+        <p class="paper-d">Amplia a ferramenta para 17 smells e a avalia duas vezes: acurácia contra um oráculo feito à mão e uma pesquisa com 17 desenvolvedores. O artigo está em inglês.</p>
+        <p class="paper-l"><a class="link" href="../assets/papers/from-reactive-to-preventive-ctic-2026.pdf">Ler o PDF</a><a class="link" href="https://zenodo.org/records/20945473" rel="noopener">Pacote de replicação <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="https://doi.org/10.5281/zenodo.15484942" rel="noopener">Vídeo de demonstração <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </article>
+      <article class="paper">
+        <p class="paper-v">SBES 2025, Trilha de Ferramentas, Recife</p>
+        <h3>AriesLinter: Sniffing Test Smells Before They Happen</h3>
+        <p class="paper-a">Rafael Rocha, Eronildo Junior, Tássio Virgínio, Larissa Rocha, Carla Bezerra, Ivan Machado</p>
+        <p class="paper-d">O artigo da ferramenta, com a primeira versão do linter.</p>
+        <p class="paper-l"><a class="link" href="https://sol.sbc.org.br/index.php/sbes/article/view/37089/36874" rel="noopener">Ler o artigo <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="https://doi.org/10.5753/sbes.2025.11576" rel="noopener">DOI <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </article>
+    </div>
+    <div class="results">
+      <div class="res">
+        <h3>Acurácia da detecção</h3>
+        <p>O oráculo tem 335 métodos de teste de 10 projetos da Apache Software Foundation. A precisão foi 1,00 nos 17 smells. O recall foi 1,00 em 16 deles. No Mystery Guest ele deixou passar um de dez, então o recall foi 0,90.</p>
+        <ul class="dots" aria-label="Acurácia da detecção"><li class="chip-ok" title="Assertion Roulette: Recall 1,00"><span>AR</span></li><li class="chip-ok" title="Conditional Test Logic: Recall 1,00"><span>CTL</span></li><li class="chip-ok" title="Constructor Initialization: Recall 1,00"><span>CI</span></li><li class="chip-ok" title="Duplicate Assert: Recall 1,00"><span>DA</span></li><li class="chip-ok" title="Empty Test: Recall 1,00"><span>ET</span></li><li class="chip-ok" title="Exception Handling: Recall 1,00"><span>EH</span></li><li class="chip-ok" title="General Fixture: Recall 1,00"><span>GF</span></li><li class="chip-ok" title="Ignored Test: Recall 1,00"><span>IgT</span></li><li class="chip-ok" title="Magic Number: Recall 1,00"><span>MN</span></li><li class="chip-warn" title="Mystery Guest: Recall 0,90"><span>MG</span></li><li class="chip-ok" title="Redundant Assertion: Recall 1,00"><span>RA</span></li><li class="chip-ok" title="Redundant Print: Recall 1,00"><span>RP</span></li><li class="chip-ok" title="Resource Optimism: Recall 1,00"><span>RO</span></li><li class="chip-ok" title="Sensitive Equality: Recall 1,00"><span>SE</span></li><li class="chip-ok" title="Sleepy Test: Recall 1,00"><span>ST</span></li><li class="chip-ok" title="Unknown Test: Recall 1,00"><span>UT</span></li><li class="chip-ok" title="Verbose Test: Recall 1,00"><span>VT</span></li></ul>
+        <p class="caveat">Cada smell foi testado em apenas 10 métodos com o smell e 10 sem, e os candidatos vieram do JNose antes de três pesquisadores conferirem à mão. Um estudo mais rigoroso está em preparação.</p>
+      </div>
+      <div class="res">
+        <h3>O que 17 desenvolvedores disseram</h3>
+        <p>Sete graduandos, sete mestrandos e três doutorandos, todos da UFBA, recrutados por conveniência. Eles instalaram a ferramenta, testaram em exemplos e responderam a um questionário.</p>
+        <ul class="bars"><li class="bar"><div class="bar-t"><span>Acharam a detecção em tempo real útil ou muito útil</span><b>94,1%</b></div><div class="bar-b" role="img" aria-label="94,1%"><i style="--v:94.1%"></i></div></li><li class="bar"><div class="bar-t"><span>Preferem tempo real à detecção feita depois de o código estar escrito</span><b>88,2%</b></div><div class="bar-b" role="img" aria-label="88,2%"><i style="--v:88.2%"></i></div></li><li class="bar"><div class="bar-t"><span>Usariam no fluxo de trabalho do dia a dia</span><b>88,2%</b></div><div class="bar-b" role="img" aria-label="88,2%"><i style="--v:88.2%"></i></div></li><li class="bar"><div class="bar-t"><span>Disseram que o feedback imediato os incentivaria a refatorar enquanto escrevem (com certeza ou provavelmente)</span><b>94,1%</b></div><div class="bar-b" role="img" aria-label="94,1%"><i style="--v:94.1%"></i></div></li><li class="bar bar-weak"><div class="bar-t"><span>Acharam a instalação fácil ou muito fácil</span><b>35,3%</b></div><div class="bar-b" role="img" aria-label="35,3%"><i style="--v:35.3%"></i></div></li></ul>
+        <figure class="quote"><blockquote>Ele impede que os smells entrem e elimina a necessidade de refatorar o código de teste depois.</blockquote><figcaption>Participante da pesquisa</figcaption></figure>
+        <p class="caveat">Uma universidade e uma amostra pequena: os resultados não se generalizam para equipes da indústria.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec limits" id="limits" aria-labelledby="li-h">
+  <div class="wrap limits-grid">
+    <h2 id="li-h">O que ele ainda não faz.</h2>
+    <div><ul class="lim"><li>Os testes são reconhecidos pelo nome simples da anotação. @org.junit.Test totalmente qualificado, JUnit 3 e TestNG não são reconhecidos.</li><li>O Ignored Test só encontra o @Ignore do JUnit 4. O @Disabled do JUnit 5 não é detectado.</li><li>O Verbose Test usa um limite fixo de 30 linhas.</li><li>Algumas verificações têm falsos positivos conhecidos: o Magic Number sinaliza 0 e 1, e o Mystery Guest sinaliza @TempDir.</li><li>Os detectores são heurísticas estáticas. Leia a saída como uma pista, não como um veredito.</li></ul><a class="link" href="https://github.com/viRafael/arieslinter" rel="noopener">Lista completa no README <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</section>
+<section class="sec team" id="team" aria-labelledby="tm-h">
+  <div class="wrap team-grid">
+    <div>
+      <h2 id="tm-h">Desenvolvido no AriesLab, UFBA.</h2>
+      <p class="person"><b>Rafael Rocha</b><span>Desenvolvedor do AriesLinter, estudante de pesquisa, PIBIC/CNPq</span><a class="link" href="https://github.com/viRafael" rel="noopener">@viRafael <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      <p class="sec-p">Orientação de Tássio Virgínio e Ivan Machado. O artigo de 2025 tem seis autores; a ferramenta é desenvolvida por Rafael.</p>
+      <p class="muted">Instituto de Computação, Universidade Federal da Bahia. <a class="link" href="https://arieslab.github.io/arieslab/" rel="noopener">AriesLab <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+    <div>
+      <h3>Citar</h3>
+      <p class="muted">Cite o artigo que corresponde à versão que você usa.</p>
+      <details class="bib"><summary>SBES CTIC 2026</summary><div class="code"><pre><code>@inproceedings{rocha2026reactive,
+  author    = {Rocha, Rafael and Virg{\'i}nio, Tassio and Machado, Ivan},
+  title     = {From Reactive to Preventive: Real-Time Test Smell Avoidance with Linting},
+  booktitle = {SBES CTIC, CBSoft 2026},
+  year      = {2026},
+  address   = {S{\~a}o Paulo, SP, Brazil},
+  note      = {Replication package: https://zenodo.org/records/20945473}
+}</code></pre><button class="copy" type="button" data-copy aria-label="Copiar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.6a1.6 1.6 0 0 0-1.6 1.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-l">Copiar</span></button></div></details>
+      <details class="bib"><summary>SBES 2025, Tools Track</summary><div class="code"><pre><code>@inproceedings{rocha2025arieslinter,
+  author    = {Rocha, Rafael and Junior, Eronildo and Virg{\'i}nio, T{\'a}ssio and Rocha, Larissa and Bezerra, Carla and Machado, Ivan},
+  title     = {AriesLinter: Sniffing Test Smells Before They Happen},
+  booktitle = {Anais do XXXIX Simp{\'o}sio Brasileiro de Engenharia de Software (SBES)},
+  year      = {2025},
+  pages     = {990--995},
+  publisher = {SBC},
+  address   = {Porto Alegre, RS, Brasil},
+  doi       = {10.5753/sbes.2025.11576}
+}</code></pre><button class="copy" type="button" data-copy aria-label="Copiar"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.4A1.6 1.6 0 0 0 8.9 1.5H3.6a1.6 1.6 0 0 0-1.6 1.6v5.3a1.6 1.6 0 0 0 1.6 1.6h.4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="copy-l">Copiar</span></button></div></details>
+    </div>
+  </div>
+</section>
+</main>
+<section class="close" aria-labelledby="cl-h">
+  <div class="wrap close-in">
+    <h2 id="cl-h">Rode no próximo teste que você escrever.</h2>
+    <p>Leva poucos minutos para instalar, e ele só lê os seus arquivos de teste.</p>
+    <div class="actions"><a class="btn btn-dark" href="#install">Instalar <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-outline-dark" href="https://github.com/viRafael/arieslinter" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.76-3.66 3.96.29.25.54.74.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2"/></svg> Ver no GitHub</a></div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top" aria-label="AriesLinter"><svg class="logo-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M9.5 21.5 16 8l6.5 13.5" fill="none" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 26.2q2-3 4 0t4 0 4 0 4 0" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"/></svg><span>AriesLinter</span></a>
+    <p>Licença MIT · AriesLab · Instituto de Computação, Universidade Federal da Bahia</p>
+    <nav class="foot-links" aria-label="Links"><a href="https://github.com/viRafael/arieslinter" rel="noopener">GitHub</a><a href="https://zenodo.org/records/20945473" rel="noopener">Pacote de replicação</a><a href="https://github.com/viRafael/arieslinter/issues" rel="noopener">Issues</a></nav>
+  </div>
+</footer>
+<script src="../assets/app.js?v=19d2e4bc" defer></script>
+</body>
+</html>
