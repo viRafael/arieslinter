@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T22:55:34Z",
+  "title": "Design System: AriesLinter",
+  "extensions": {
+    "colorMeta": {
+      "warning-orange": {
+        "role": "primary",
+        "displayName": "Warning Orange",
+        "canonical": "#ff7a1f",
+        "tonalRamp": [
+          "#40210c",
+          "#71360e",
+          "#a64b0c",
+          "#e05e05",
+          "#f78131",
+          "#f1a774",
+          "#f2cbb0",
+          "#f9eee6"
+        ]
+      },
+      "fixed-green": {
+        "role": "secondary",
+        "displayName": "Fixed Green",
+        "canonical": "#8ed195",
+        "tonalRamp": [
+          "#1b311e",
+          "#2b552f",
+          "#397a40",
+          "#45a14e",
+          "#6abe73",
+          "#98cd9e",
+          "#c3dfc6",
+          "#ecf4ed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#140e0a",
+        "tonalRamp": [
+          "#2f251e",
+          "#503c2f",
+          "#735440",
+          "#976b4e",
+          "#b58d73",
+          "#c7ae9e",
+          "#dccfc6",
+          "#f3efed"
+        ]
+      },
+      "ink-raised": {
+        "role": "neutral",
+        "displayName": "Raised Ink",
+        "canonical": "#1b130e",
+        "tonalRamp": [
+          "#2f241e",
+          "#4f3c30",
+          "#725441",
+          "#956b50",
+          "#b38d74",
+          "#c6ae9f",
+          "#dbcfc7",
+          "#f3efed"
+        ]
+      },
+      "ink-lifted": {
+        "role": "neutral",
+        "displayName": "Lifted Ink",
+        "canonical": "#251a13",
+        "tonalRamp": [
+          "#2f241e",
+          "#503c30",
+          "#725440",
+          "#966b50",
+          "#b48d74",
+          "#c7ae9e",
+          "#dccfc7",
+          "#f3efed"
+        ]
+      },
+      "code-well": {
+        "role": "neutral",
+        "displayName": "Code Well",
+        "canonical": "#100b08",
+        "tonalRamp": [
+          "#2f241e",
+          "#503c2f",
+          "#735340",
+          "#976a4e",
+          "#b58c73",
+          "#c7ad9e",
+          "#dccec6",
+          "#f3efed"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#37281d",
+        "tonalRamp": [
+          "#2e251e",
+          "#4f3d30",
+          "#715641",
+          "#956e51",
+          "#b38f75",
+          "#c6b09f",
+          "#dbd0c7",
+          "#f3efed"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#4d3a29",
+        "tonalRamp": [
+          "#2e261e",
+          "#4f3f31",
+          "#715842",
+          "#947151",
+          "#b29276",
+          "#c6b19f",
+          "#dbd1c7",
+          "#f3f0ed"
+        ]
+      },
+      "paper-text": {
+        "role": "neutral",
+        "displayName": "Paper Text",
+        "canonical": "#f7eee4",
+        "tonalRamp": [
+          "#342718",
+          "#5b4125",
+          "#835b2f",
+          "#ae7637",
+          "#ca975e",
+          "#d5b490",
+          "#e3d2bf",
+          "#f5f0eb"
+        ]
+      },
+      "paper-muted": {
+        "role": "neutral",
+        "displayName": "Paper Muted",
+        "canonical": "#c4b5a6",
+        "tonalRamp": [
+          "#2c2621",
+          "#4a4036",
+          "#69594a",
+          "#89735d",
+          "#a89480",
+          "#bfb2a6",
+          "#d8d1ca",
+          "#f2f0ee"
+        ]
+      },
+      "paper-faint": {
+        "role": "neutral",
+        "displayName": "Paper Faint",
+        "canonical": "#a19283",
+        "tonalRamp": [
+          "#2a2623",
+          "#474039",
+          "#64594f",
+          "#827364",
+          "#a29486",
+          "#bbb2aa",
+          "#d6d1cd",
+          "#f1f0ee"
+        ]
+      },
+      "light-warning": {
+        "role": "primary",
+        "displayName": "Burnt Warning (light theme)",
+        "canonical": "#a9370a",
+        "tonalRamp": [
+          "#3e1c0f",
+          "#6c2d14",
+          "#9e3b15",
+          "#d44911",
+          "#ec6e3c",
+          "#ea9a7b",
+          "#eec5b4",
+          "#f8ece7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline and closing call to action."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, step and smell names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and ledes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tab groups and figure labels."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks, file names and commands."
+      }
+    },
+    "shadows": [
+      {
+        "name": "editor-window",
+        "value": "0 30px 70px -28px rgba(0,0,0,.65), 0 2px 0 rgba(255,255,255,.03) inset",
+        "purpose": "The hero editor floats as an app window; nothing else has a shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo-ish",
+        "value": "cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Hero rise, button and card movement."
+      },
+      {
+        "name": "hero-rise",
+        "value": "750ms, translateY(16px) to 0, staggered 0 to 280ms",
+        "purpose": "One entrance on load."
+      },
+      {
+        "name": "state-transition",
+        "value": "150ms",
+        "purpose": "Hover color and background changes."
+      },
+      {
+        "name": "editor-typing",
+        "value": "11 to 31ms per character, 380ms between squiggles",
+        "purpose": "The hero editor types the test and underlines smells; reduced motion shows the finished state."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "collapse",
+        "value": "1020px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action: Install.",
+      "html": "<button class=\"ds-btn-primary\">Install</button>",
+      "css": ".ds-btn-primary{background:#ff7a1f;color:#1b0d03;min-height:50px;padding:0 22px;border:1px solid transparent;border-radius:12px;font:600 16px 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:transform .15s cubic-bezier(.2,.7,.2,1),filter .15s}.ds-btn-primary:hover{transform:translateY(-1px);filter:brightness(1.1)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid #ff7a1f;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action: View on GitHub.",
+      "html": "<button class=\"ds-btn-ghost\">View on GitHub</button>",
+      "css": ".ds-btn-ghost{background:transparent;color:#f7eee4;min-height:50px;padding:0 22px;border:1px solid #4d3a29;border-radius:12px;font:600 16px 'Hanken Grotesk',system-ui,sans-serif;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}.ds-btn-ghost:hover{background:#251a13;border-color:#a19283;transform:translateY(-1px)}.ds-btn-ghost:focus-visible{outline:2px solid #ff7a1f;outline-offset:3px}"
+    },
+    {
+      "name": "Navigation Pill",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Floating sticky pill with links, language and theme.",
+      "html": "<nav class=\"ds-nav\"><b class=\"ds-brand\">AriesLinter</b><a>Smells</a><a class=\"on\">Install</a><a>Research</a><span class=\"ds-lang\">PT</span></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:6px;padding:7px 12px 7px 16px;border:1px solid #37281d;border-radius:999px;background:#140e0a;font:500 15px 'Hanken Grotesk',system-ui,sans-serif}.ds-brand{font:700 17px 'Bricolage Grotesque',sans-serif;color:#f7eee4;margin-right:auto}.ds-nav a{padding:10px 14px;border-radius:999px;color:#c4b5a6;transition:color .15s,background .15s;cursor:pointer}.ds-nav a:hover{color:#f7eee4;background:#251a13}.ds-nav a.on{color:#f7eee4;background:rgba(255,122,31,.15)}.ds-lang{color:#c4b5a6;padding:0 12px}"
+    },
+    {
+      "name": "Smell Tab",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Selected and unselected entries of the smell rail.",
+      "html": "<div class=\"ds-tabs\"><a>Duplicate Assert</a><a class=\"on\">Assertion Roulette</a></div>",
+      "css": ".ds-tabs{display:grid;gap:2px;width:220px;font:500 16px 'Hanken Grotesk',sans-serif}.ds-tabs a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;color:#c4b5a6;transition:color .15s,background .15s;cursor:pointer}.ds-tabs a:hover{color:#f7eee4;background:#1b130e}.ds-tabs a.on{color:#ff7a1f;background:rgba(255,122,31,.15);font-weight:600}"
+    },
+    {
+      "name": "Before / After Code",
+      "kind": "card",
+      "refersTo": "smell-card",
+      "description": "A smell panel: orange dot for the smelly version, green dot for the clean one.",
+      "html": "<article class=\"ds-card\"><h3>Sleepy Test</h3><p>Thread.sleep() inside a test.</p><figure class=\"ds-ex bad\"><figcaption>With the smell</figcaption><pre>Thread.sleep(2000);</pre></figure><figure class=\"ds-ex good\"><figcaption>Without it</figcaption><pre>await().until(queue::isEmpty);</pre></figure></article>",
+      "css": ".ds-card{background:#1b130e;border:1px solid #37281d;border-radius:20px;padding:28px;color:#c4b5a6;font:400 16px/1.6 'Hanken Grotesk',sans-serif;width:440px}.ds-card h3{margin:0 0 8px;color:#f7eee4;font:700 26px 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}.ds-card p{margin:0 0 16px}.ds-ex{margin:0 0 12px;background:#100b08;border:1px solid #37281d;border-radius:12px;overflow:hidden}.ds-ex figcaption{display:flex;align-items:center;gap:8px;padding:10px 14px;font:600 13px 'Hanken Grotesk',sans-serif;border-bottom:1px solid #37281d}.ds-ex figcaption:before{content:'';width:8px;height:8px;border-radius:50%;background:#ff7a1f}.ds-ex.good figcaption:before{background:#8ed195}.ds-ex pre{margin:0;padding:14px;color:#f7eee4;font:400 13px/1.7 'JetBrains Mono',monospace}"
+    },
+    {
+      "name": "Command Block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "Install command with Copy button.",
+      "html": "<div class=\"ds-code\"><pre>python3 install.py</pre><button class=\"ds-copy\">Copy</button></div>",
+      "css": ".ds-code{position:relative;background:#100b08;border:1px solid #37281d;border-radius:12px;width:420px}.ds-code pre{margin:0;padding:15px 100px 15px 16px;color:#f7eee4;font:400 14px/1.65 'JetBrains Mono',monospace}.ds-copy{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border:1px solid #4d3a29;border-radius:8px;background:#1b130e;color:#c4b5a6;font:600 13px 'Hanken Grotesk',sans-serif;cursor:pointer;transition:color .15s,border-color .15s}.ds-copy:hover{color:#f7eee4;border-color:#a19283}"
+    },
+    {
+      "name": "Recall Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Per-smell result chips: green for 1.00, dashed orange for the single 0.90.",
+      "html": "<div class=\"ds-dots\"><span class=\"ok\">AR</span><span class=\"ok\">CTL</span><span class=\"warn\">MG</span></div>",
+      "css": ".ds-dots{display:flex;gap:6px}.ds-dots span{min-width:46px;height:38px;display:grid;place-items:center;border-radius:9px;font:600 13px 'JetBrains Mono',monospace}.ds-dots .ok{background:rgba(142,209,149,.13);color:#8ed195;border:1px solid rgba(142,209,149,.35)}.ds-dots .warn{background:rgba(255,122,31,.15);color:#ff7a1f;border:1px dashed #ff7a1f}"
+    },
+    {
+      "name": "Warning Squiggle",
+      "kind": "custom",
+      "refersTo": "squiggle",
+      "description": "The signature: orange wavy underline on the emphasised word.",
+      "html": "<h1 class=\"ds-h1\">Catch test <span class=\"sq\">smells</span> as you write.</h1>",
+      "css": ".ds-h1{margin:0;color:#f7eee4;font:800 56px/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}.ds-h1 .sq{text-decoration:underline wavy #ff7a1f;text-decoration-thickness:.075em;text-underline-offset:.16em;text-decoration-skip-ink:none}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Warning Squiggle",
+    "overview": "The whole system is built around one gesture every developer already reads at a glance: the wavy underline an editor draws under a line it dislikes. That squiggle, in orange, is the brand mark, the emphasis device in the headline, and the proof in the hero editor. Everything else stays quiet so the squiggle can speak: a warm near-black ground, cream text, one accent, no gradients.",
+    "keyCharacteristics": [
+      "Warm dark ground (brown-tinted, never blue-navy), orange used as signal, green only for \"fixed\".",
+      "One signature: the wavy underline.",
+      "Real product evidence over illustration: actual smell messages, actual code, actual numbers.",
+      "Honest by layout: limitations and the weakest result get the same weight as strengths.",
+      "Dark by default with a full light theme."
+    ],
+    "rules": [
+      {
+        "name": "The One Warning Rule",
+        "body": "Orange means \"a smell\" or \"do this next\". It never decorates.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Means Fixed Rule",
+        "body": "Green appears only on the corrected side of a before/after or a passing result.",
+        "section": "colors"
+      },
+      {
+        "name": "The Warm Neutrals Rule",
+        "body": "Every neutral carries the brown hue of the ground. No cool greys, no pure black or white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is For Code Rule",
+        "body": "JetBrains Mono appears only where the text is code, a file name, or a measured value inside code.",
+        "section": "typography"
+      },
+      {
+        "name": "The Balanced Headline Rule",
+        "body": "Headings use text-wrap: balance; no orphaned last words.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Cards are flat at rest. Only the editor mock has a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the wavy underline (Warning Orange, .075em) as the single emphasis device in headlines.",
+      "Do show real smell messages and real code; mark demonstrations as \"example\".",
+      "Do keep every text pair at 4.5:1 or better in both themes.",
+      "Do state limitations and the weakest result at full weight.",
+      "Do keep transitions short with cubic-bezier(.2,.7,.2,1); one hero entrance, nothing that moves on scroll.",
+      "Do write both languages as equals."
+    ],
+    "donts": [
+      "Don't use gradients, glow, glass as decoration, or gradient text.",
+      "Don't add icon-in-a-card feature grids or hero-metric stat bands.",
+      "Don't use cool greys or pure black and white.",
+      "Don't use orange for anything that is not a warning or a next action.",
+      "Don't invent sponsors, logos, customers, testimonials or numbers.",
+      "Don't put a one-sided colored bar on a rounded card or a kicker above headings."
+    ]
+  }
+}
