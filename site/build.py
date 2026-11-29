@@ -69,9 +69,9 @@ T = {
         copy="Copy", copied="Copied",
         re_h="Built in a research lab, measured in the open.",
         re_p="AriesLinter comes from an undergraduate research project at UFBA, funded by PIBIC/CNPq. Two papers describe it, and the data is public.",
-        p26_v="SBES CTIC 2026, CBSoft 2026, São Paulo. Honorable mention",
+        p26_v="SBES CTIC 2026, CBSoft 2026, São Paulo", p26_award="Honorable mention",
         p26_t="From Reactive to Preventive: Real-Time Test Smell Avoidance with Linting",
-        p26_a="Rafael Rocha, Tassio Virginio, Ivan Machado",
+        p26_a="Rafael Rocha, Tássio Virgínio, Ivan Machado",
         p26_d="Grows the tool to 17 smells and evaluates it twice: accuracy against a hand-built oracle, and a survey of 17 developers.",
         p26_l=["Read the PDF", "Replication package", "Demo video"],
         p25_v="SBES 2025, Tools Track, Recife",
@@ -82,7 +82,7 @@ T = {
         ac_h="Detection accuracy",
         ac_p="The oracle has 335 test methods from 10 Apache Software Foundation projects. Precision was 1.00 for all 17 smells. Recall was 1.00 for 16 of them. For Mystery Guest it missed one of ten, so recall was 0.90.",
         ac_cav="Each smell was tested on only 10 smelly and 10 clean methods, and the candidates came from JNose before three researchers checked them by hand. A more rigorous study is in preparation.",
-        ac_ok="Recall 1.00", ac_mg="Recall 0.90",
+        ac_all="16 smells", ac_all_t="precision 1.00, recall 1.00.", ac_mg_n="Mystery Guest", ac_mg_t="precision 1.00, recall 0.90: one of ten instances was missed.", ac_see="See its panel",
         dv_h="What 17 developers said",
         dv_p="Seven undergraduate, seven master's and three PhD students, all from UFBA, recruited by convenience. They installed the tool, tried it on examples, and answered a questionnaire.",
         dv_quote="It prevents the inclusion of smells and eliminates the need to refactor the test code later.",
@@ -105,7 +105,7 @@ T = {
         ci_h="Cite",
         ci_p="Cite the paper that matches the version you use.",
         cl_h="Run it on the next test you write.",
-        cl_p="It takes a few minutes to install, and it only reads your test files.",
+        cl_p="Download the installer, read it, run it. If it fails, open an issue.",
         ft_license="MIT License",
         ft_links=["GitHub", "Replication package", "Issues"],
         thousands=",", dec=".",
@@ -154,9 +154,9 @@ T = {
         copy="Copiar", copied="Copiado",
         re_h="Feito em um laboratório de pesquisa, medido às claras.",
         re_p="O AriesLinter nasceu de um projeto de iniciação científica na UFBA, com bolsa PIBIC/CNPq. Dois artigos o descrevem, e os dados são públicos.",
-        p26_v="SBES CTIC 2026, CBSoft 2026, São Paulo. Menção honrosa",
+        p26_v="SBES CTIC 2026, CBSoft 2026, São Paulo", p26_award="Menção honrosa",
         p26_t="From Reactive to Preventive: Real-Time Test Smell Avoidance with Linting",
-        p26_a="Rafael Rocha, Tassio Virginio, Ivan Machado",
+        p26_a="Rafael Rocha, Tássio Virgínio, Ivan Machado",
         p26_d="Amplia a ferramenta para 17 smells e a avalia duas vezes: acurácia contra um oráculo feito à mão e uma pesquisa com 17 desenvolvedores. O artigo está em inglês.",
         p26_l=["Ler o PDF", "Pacote de replicação", "Vídeo de demonstração"],
         p25_v="SBES 2025, Trilha de Ferramentas, Recife",
@@ -167,7 +167,7 @@ T = {
         ac_h="Acurácia da detecção",
         ac_p="O oráculo tem 335 métodos de teste de 10 projetos da Apache Software Foundation. A precisão foi 1,00 nos 17 smells. O recall foi 1,00 em 16 deles. No Mystery Guest ele deixou passar um de dez, então o recall foi 0,90.",
         ac_cav="Cada smell foi testado em apenas 10 métodos com o smell e 10 sem, e os candidatos vieram do JNose antes de três pesquisadores conferirem à mão. Um estudo mais rigoroso está em preparação.",
-        ac_ok="Recall 1,00", ac_mg="Recall 0,90",
+        ac_all="16 smells", ac_all_t="precisão 1,00, recall 1,00.", ac_mg_n="Mystery Guest", ac_mg_t="precisão 1,00, recall 0,90: uma de dez instâncias não foi detectada.", ac_see="Ver o painel",
         dv_h="O que 17 desenvolvedores disseram",
         dv_p="Sete graduandos, sete mestrandos e três doutorandos, todos da UFBA, recrutados por conveniência. Eles instalaram a ferramenta, testaram em exemplos e responderam a um questionário.",
         dv_quote="Ele impede que os smells entrem e elimina a necessidade de refatorar o código de teste depois.",
@@ -190,7 +190,7 @@ T = {
         ci_h="Citar",
         ci_p="Cite o artigo que corresponde à versão que você usa.",
         cl_h="Rode no próximo teste que você escrever.",
-        cl_p="Leva poucos minutos para instalar, e ele só lê os seus arquivos de teste.",
+        cl_p="Baixe o instalador, leia e execute. Se falhar, abra uma issue.",
         ft_license="Licença MIT",
         ft_links=["GitHub", "Pacote de replicação", "Issues"],
         thousands=".", dec=",",
@@ -316,13 +316,13 @@ def editor(t):
     lines = [
         '<span class="kw">class</span> <span class="ty">UserServiceTest</span> {',
         "",
-        '    <span class="an">@Test</span>',
-        '    <span class="kw">void</span> <span class="fn">loginKeepsSession</span>() <span class="kw">throws</span> <span class="ty">Exception</span> {',
-        '        <span class="ty">File</span> users = <span class="sq" data-p="mg"><span class="kw">new</span> <span class="ty">File</span>(<span class="st">"data/users.csv"</span>)</span>;',
-        '        <span class="sq" data-p="st">Thread.sleep</span>(<span class="sq" data-p="mn"><span class="nu">500</span></span>);',
-        '        <span class="sq" data-p="rp">System.out.println</span>(<span class="st">"logged in"</span>);',
-        '        <span class="sq" data-p="ra">assertTrue(<span class="kw">true</span>)</span>;',
-        "    }",
+        '  <span class="an">@Test</span>',
+        '  <span class="kw">void</span> <span class="fn">loginWorks</span>() <span class="kw">throws</span> <span class="ty">Exception</span> {',
+        '    <span class="ty">File</span> users = <span class="sq" data-p="mg"><span class="kw">new</span> <span class="ty">File</span>(<span class="st">"users.csv"</span>)</span>;',
+        '    <span class="sq" data-p="st">Thread.sleep</span>(<span class="sq" data-p="mn"><span class="nu">500</span></span>);',
+        '    <span class="sq" data-p="rp">System.out.println</span>(<span class="st">"logged in"</span>);',
+        '    <span class="sq" data-p="ra">assertTrue(<span class="kw">true</span>)</span>;',
+        "  }",
         "}",
     ]
     code = "".join('<span class="line"><span class="ln" aria-hidden="true">%d</span><span class="tx">%s</span></span>' % (i + 1, l) for i, l in enumerate(lines))
@@ -463,14 +463,6 @@ def install(t):
 
 def research(t, lang, a):
     pdf = a + CTIC_PDF
-    ac_chips = []
-    order = ["ar", "ctl", "ci", "da", "et", "eh", "gf", "igt", "mn", "mg", "ra", "rp", "ro", "se", "st", "ut", "vt"]
-    ab = dict(ar="AR", ctl="CTL", ci="CI", da="DA", et="ET", eh="EH", gf="GF", igt="IgT", mn="MN", mg="MG", ra="RA", rp="RP", ro="RO", se="SE", st="ST", ut="UT", vt="VT")
-    names = {s["id"]: s["name"] for s in SMELLS}
-    for i in order:
-        warn = i == "mg"
-        ac_chips.append('<li class="%s" title="%s: %s"><span>%s</span></li>' % (
-            "chip-warn" if warn else "chip-ok", attr(names[i]), esc(t["ac_mg"] if warn else t["ac_ok"]), ab[i]))
     bars = "".join(
         '<li class="bar%s"><div class="bar-t"><span>%s</span><b>%s%%</b></div><div class="bar-b" role="img" aria-label="%s%%"><i style="--v:%s%%"></i></div></li>'
         % (" bar-weak" if k == "A4" else "", esc(txt[lang]), num("%.1f" % v, t), num("%.1f" % v, t), v)
@@ -480,15 +472,15 @@ def research(t, lang, a):
     <div class="sec-head"><h2 id="re-h">{esc(t['re_h'])}</h2><p class="sec-p">{esc(t['re_p'])}</p></div>
     <div class="papers">
       <article class="paper">
-        <p class="paper-v">{esc(t['p26_v'])}</p>
         <h3>{esc(t['p26_t'])}</h3>
+        <p class="paper-v"><span class="tag">{esc(t['p26_award'])}</span> {esc(t['p26_v'])}</p>
         <p class="paper-a">{esc(t['p26_a'])}</p>
         <p class="paper-d">{esc(t['p26_d'])}</p>
         <p class="paper-l"><a class="link" href="{pdf}">{esc(t['p26_l'][0])}</a><a class="link" href="{ZENODO}" rel="noopener">{esc(t['p26_l'][1])} {ICON_EXT}</a><a class="link" href="{VIDEO}" rel="noopener">{esc(t['p26_l'][2])} {ICON_EXT}</a></p>
       </article>
       <article class="paper">
-        <p class="paper-v">{esc(t['p25_v'])}</p>
         <h3>{esc(t['p25_t'])}</h3>
+        <p class="paper-v">{esc(t['p25_v'])}</p>
         <p class="paper-a">{esc(t['p25_a'])}</p>
         <p class="paper-d">{esc(t['p25_d'])}</p>
         <p class="paper-l"><a class="link" href="{SBES25_PDF}" rel="noopener">{esc(t['p25_l'][0])} {ICON_EXT}</a><a class="link" href="{SBES25_DOI}" rel="noopener">{esc(t['p25_l'][1])} {ICON_EXT}</a></p>
@@ -498,7 +490,10 @@ def research(t, lang, a):
       <div class="res">
         <h3>{esc(t['ac_h'])}</h3>
         <p>{esc(t['ac_p'])}</p>
-        <ul class="dots" aria-label="{attr(t['ac_h'])}">{''.join(ac_chips)}</ul>
+        <ul class="score-list">
+          <li class="sl-ok"><b>{esc(t['ac_all'])}</b> {esc(t['ac_all_t'])}</li>
+          <li class="sl-warn"><b>{esc(t['ac_mg_n'])}</b> {esc(t['ac_mg_t'])} <a class="link" href="#smell-mg">{esc(t['ac_see'])}</a></li>
+        </ul>
         <p class="caveat">{esc(t['ac_cav'])}</p>
       </div>
       <div class="res">
@@ -536,7 +531,7 @@ BIB25 = """@inproceedings{rocha2025arieslinter,
   doi       = {10.5753/sbes.2025.11576}
 }"""
 BIB26 = """@inproceedings{rocha2026reactive,
-  author    = {Rocha, Rafael and Virg{\\'i}nio, Tassio and Machado, Ivan},
+  author    = {Rocha, Rafael and Virg{\\'i}nio, T{\\'a}ssio and Machado, Ivan},
   title     = {From Reactive to Preventive: Real-Time Test Smell Avoidance with Linting},
   booktitle = {SBES CTIC, CBSoft 2026},
   year      = {2026},

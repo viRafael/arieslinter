@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#140e0a">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=4cbc26df">
+<link rel="stylesheet" href="../assets/style.css?v=852f3566">
 <script>
 (function(){var d=document.documentElement;d.classList.add('js');
 try{var s=localStorage.getItem('aries-theme');if(s==='light'||s==='dark')d.setAttribute('data-theme',s);}catch(e){}
@@ -59,7 +59,7 @@ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)').matc
     </div>
     <div class="hero-ed enter" style="--d:140ms"><div class="editor" data-editor role="img" aria-label="Exemplo de teste Java com cinco test smells sublinhados e listados em um painel de problemas">
   <div class="ed-bar"><span class="ed-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="ed-tab">UserServiceTest.java</span><span class="ed-ex">exemplo</span></div>
-  <pre class="ed-code" aria-hidden="true"><code><span class="line"><span class="ln" aria-hidden="true">1</span><span class="tx"><span class="kw">class</span> <span class="ty">UserServiceTest</span> {</span></span><span class="line"><span class="ln" aria-hidden="true">2</span><span class="tx"></span></span><span class="line"><span class="ln" aria-hidden="true">3</span><span class="tx">    <span class="an">@Test</span></span></span><span class="line"><span class="ln" aria-hidden="true">4</span><span class="tx">    <span class="kw">void</span> <span class="fn">loginKeepsSession</span>() <span class="kw">throws</span> <span class="ty">Exception</span> {</span></span><span class="line"><span class="ln" aria-hidden="true">5</span><span class="tx">        <span class="ty">File</span> users = <span class="sq" data-p="mg"><span class="kw">new</span> <span class="ty">File</span>(<span class="st">"data/users.csv"</span>)</span>;</span></span><span class="line"><span class="ln" aria-hidden="true">6</span><span class="tx">        <span class="sq" data-p="st">Thread.sleep</span>(<span class="sq" data-p="mn"><span class="nu">500</span></span>);</span></span><span class="line"><span class="ln" aria-hidden="true">7</span><span class="tx">        <span class="sq" data-p="rp">System.out.println</span>(<span class="st">"logged in"</span>);</span></span><span class="line"><span class="ln" aria-hidden="true">8</span><span class="tx">        <span class="sq" data-p="ra">assertTrue(<span class="kw">true</span>)</span>;</span></span><span class="line"><span class="ln" aria-hidden="true">9</span><span class="tx">    }</span></span><span class="line"><span class="ln" aria-hidden="true">10</span><span class="tx">}</span></span></code></pre>
+  <pre class="ed-code" aria-hidden="true"><code><span class="line"><span class="ln" aria-hidden="true">1</span><span class="tx"><span class="kw">class</span> <span class="ty">UserServiceTest</span> {</span></span><span class="line"><span class="ln" aria-hidden="true">2</span><span class="tx"></span></span><span class="line"><span class="ln" aria-hidden="true">3</span><span class="tx">  <span class="an">@Test</span></span></span><span class="line"><span class="ln" aria-hidden="true">4</span><span class="tx">  <span class="kw">void</span> <span class="fn">loginWorks</span>() <span class="kw">throws</span> <span class="ty">Exception</span> {</span></span><span class="line"><span class="ln" aria-hidden="true">5</span><span class="tx">    <span class="ty">File</span> users = <span class="sq" data-p="mg"><span class="kw">new</span> <span class="ty">File</span>(<span class="st">"users.csv"</span>)</span>;</span></span><span class="line"><span class="ln" aria-hidden="true">6</span><span class="tx">    <span class="sq" data-p="st">Thread.sleep</span>(<span class="sq" data-p="mn"><span class="nu">500</span></span>);</span></span><span class="line"><span class="ln" aria-hidden="true">7</span><span class="tx">    <span class="sq" data-p="rp">System.out.println</span>(<span class="st">"logged in"</span>);</span></span><span class="line"><span class="ln" aria-hidden="true">8</span><span class="tx">    <span class="sq" data-p="ra">assertTrue(<span class="kw">true</span>)</span>;</span></span><span class="line"><span class="ln" aria-hidden="true">9</span><span class="tx">  }</span></span><span class="line"><span class="ln" aria-hidden="true">10</span><span class="tx">}</span></span></code></pre>
   <div class="ed-prob" aria-hidden="true">
     <div class="ed-ph"><span>Problemas</span><span class="ed-count" data-count>5 problemas</span></div>
     <ul><li data-p="mg"><span class="pi"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 1.8 14.6 13H1.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.4v3.2M8 11.4v.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="pt"><b>Mystery Guest:</b> Test instantiates external resource 'File', use mocks or in-memory alternatives instead.</span><span class="pl">UserServiceTest.java:5</span></li>
@@ -447,15 +447,15 @@ assertTrue(queue.isEmpty(), <span class="st">"drained"</span>);</code></pre></fi
     <div class="sec-head"><h2 id="re-h">Feito em um laboratório de pesquisa, medido às claras.</h2><p class="sec-p">O AriesLinter nasceu de um projeto de iniciação científica na UFBA, com bolsa PIBIC/CNPq. Dois artigos o descrevem, e os dados são públicos.</p></div>
     <div class="papers">
       <article class="paper">
-        <p class="paper-v">SBES CTIC 2026, CBSoft 2026, São Paulo. Menção honrosa</p>
         <h3>From Reactive to Preventive: Real-Time Test Smell Avoidance with Linting</h3>
-        <p class="paper-a">Rafael Rocha, Tassio Virginio, Ivan Machado</p>
+        <p class="paper-v"><span class="tag">Menção honrosa</span> SBES CTIC 2026, CBSoft 2026, São Paulo</p>
+        <p class="paper-a">Rafael Rocha, Tássio Virgínio, Ivan Machado</p>
         <p class="paper-d">Amplia a ferramenta para 17 smells e a avalia duas vezes: acurácia contra um oráculo feito à mão e uma pesquisa com 17 desenvolvedores. O artigo está em inglês.</p>
         <p class="paper-l"><a class="link" href="../assets/papers/from-reactive-to-preventive-ctic-2026.pdf">Ler o PDF</a><a class="link" href="https://zenodo.org/records/20945473" rel="noopener">Pacote de replicação <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="https://doi.org/10.5281/zenodo.15484942" rel="noopener">Vídeo de demonstração <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
       </article>
       <article class="paper">
-        <p class="paper-v">SBES 2025, Trilha de Ferramentas, Recife</p>
         <h3>AriesLinter: Sniffing Test Smells Before They Happen</h3>
+        <p class="paper-v">SBES 2025, Trilha de Ferramentas, Recife</p>
         <p class="paper-a">Rafael Rocha, Eronildo Junior, Tássio Virgínio, Larissa Rocha, Carla Bezerra, Ivan Machado</p>
         <p class="paper-d">O artigo da ferramenta, com a primeira versão do linter.</p>
         <p class="paper-l"><a class="link" href="https://sol.sbc.org.br/index.php/sbes/article/view/37089/36874" rel="noopener">Ler o artigo <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link" href="https://doi.org/10.5753/sbes.2025.11576" rel="noopener">DOI <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5V10M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
@@ -465,7 +465,10 @@ assertTrue(queue.isEmpty(), <span class="st">"drained"</span>);</code></pre></fi
       <div class="res">
         <h3>Acurácia da detecção</h3>
         <p>O oráculo tem 335 métodos de teste de 10 projetos da Apache Software Foundation. A precisão foi 1,00 nos 17 smells. O recall foi 1,00 em 16 deles. No Mystery Guest ele deixou passar um de dez, então o recall foi 0,90.</p>
-        <ul class="dots" aria-label="Acurácia da detecção"><li class="chip-ok" title="Assertion Roulette: Recall 1,00"><span>AR</span></li><li class="chip-ok" title="Conditional Test Logic: Recall 1,00"><span>CTL</span></li><li class="chip-ok" title="Constructor Initialization: Recall 1,00"><span>CI</span></li><li class="chip-ok" title="Duplicate Assert: Recall 1,00"><span>DA</span></li><li class="chip-ok" title="Empty Test: Recall 1,00"><span>ET</span></li><li class="chip-ok" title="Exception Handling: Recall 1,00"><span>EH</span></li><li class="chip-ok" title="General Fixture: Recall 1,00"><span>GF</span></li><li class="chip-ok" title="Ignored Test: Recall 1,00"><span>IgT</span></li><li class="chip-ok" title="Magic Number: Recall 1,00"><span>MN</span></li><li class="chip-warn" title="Mystery Guest: Recall 0,90"><span>MG</span></li><li class="chip-ok" title="Redundant Assertion: Recall 1,00"><span>RA</span></li><li class="chip-ok" title="Redundant Print: Recall 1,00"><span>RP</span></li><li class="chip-ok" title="Resource Optimism: Recall 1,00"><span>RO</span></li><li class="chip-ok" title="Sensitive Equality: Recall 1,00"><span>SE</span></li><li class="chip-ok" title="Sleepy Test: Recall 1,00"><span>ST</span></li><li class="chip-ok" title="Unknown Test: Recall 1,00"><span>UT</span></li><li class="chip-ok" title="Verbose Test: Recall 1,00"><span>VT</span></li></ul>
+        <ul class="score-list">
+          <li class="sl-ok"><b>16 smells</b> precisão 1,00, recall 1,00.</li>
+          <li class="sl-warn"><b>Mystery Guest</b> precisão 1,00, recall 0,90: uma de dez instâncias não foi detectada. <a class="link" href="#smell-mg">Ver o painel</a></li>
+        </ul>
         <p class="caveat">Cada smell foi testado em apenas 10 métodos com o smell e 10 sem, e os candidatos vieram do JNose antes de três pesquisadores conferirem à mão. Um estudo mais rigoroso está em preparação.</p>
       </div>
       <div class="res">
@@ -496,7 +499,7 @@ assertTrue(queue.isEmpty(), <span class="st">"drained"</span>);</code></pre></fi
       <h3>Citar</h3>
       <p class="muted">Cite o artigo que corresponde à versão que você usa.</p>
       <details class="bib"><summary>SBES CTIC 2026</summary><div class="code"><pre><code>@inproceedings{rocha2026reactive,
-  author    = {Rocha, Rafael and Virg{\'i}nio, Tassio and Machado, Ivan},
+  author    = {Rocha, Rafael and Virg{\'i}nio, T{\'a}ssio and Machado, Ivan},
   title     = {From Reactive to Preventive: Real-Time Test Smell Avoidance with Linting},
   booktitle = {SBES CTIC, CBSoft 2026},
   year      = {2026},
@@ -520,7 +523,7 @@ assertTrue(queue.isEmpty(), <span class="st">"drained"</span>);</code></pre></fi
 <section class="close" aria-labelledby="cl-h">
   <div class="wrap close-in">
     <h2 id="cl-h">Rode no próximo teste que você escrever.</h2>
-    <p>Leva poucos minutos para instalar, e ele só lê os seus arquivos de teste.</p>
+    <p>Baixe o instalador, leia e execute. Se falhar, abra uma issue.</p>
     <div class="actions"><a class="btn btn-dark" href="#install">Instalar <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn-outline-dark" href="https://github.com/viRafael/arieslinter" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.76-3.66 3.96.29.25.54.74.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 .2"/></svg> Ver no GitHub</a></div>
   </div>
 </section>
@@ -531,6 +534,6 @@ assertTrue(queue.isEmpty(), <span class="st">"drained"</span>);</code></pre></fi
     <nav class="foot-links" aria-label="Links"><a href="https://github.com/viRafael/arieslinter" rel="noopener">GitHub</a><a href="https://zenodo.org/records/20945473" rel="noopener">Pacote de replicação</a><a href="https://github.com/viRafael/arieslinter/issues" rel="noopener">Issues</a></nav>
   </div>
 </footer>
-<script src="../assets/app.js?v=19d2e4bc" defer></script>
+<script src="../assets/app.js?v=f1fda457" defer></script>
 </body>
 </html>

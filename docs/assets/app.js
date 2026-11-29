@@ -57,8 +57,9 @@
       });
       panels.forEach(function (p) { p.classList.toggle('is-on', p.id === id); });
       if (push && history.replaceState) history.replaceState(null, '', '#' + id);
-      if (tab.scrollIntoView && root.scrollWidth <= window.innerWidth + 1 && window.innerWidth <= 1020) {
-        tab.scrollIntoView({ block: 'nearest', inline: 'center' });
+      if (push && window.innerWidth <= 1020) {
+        var p = doc.getElementById(id);
+        if (p && p.scrollIntoView) p.scrollIntoView({ block: 'start' });
       }
     };
     smellTabs.forEach(function (t) {
@@ -71,6 +72,10 @@
       if (m) start = m;
     }
     selectSmell(start, false);
+    window.addEventListener('hashchange', function () {
+      var m2 = smellTabs.filter(function (t) { return t.getAttribute('href') === location.hash; })[0];
+      if (m2) { selectSmell(m2, false); var s2 = $('#smells'); if (s2) s2.scrollIntoView(); }
+    });
     if (start !== smellTabs[0]) { var sec = $('#smells'); if (sec) sec.scrollIntoView(); }
   }
 

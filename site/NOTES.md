@@ -27,6 +27,9 @@ Numbers to keep exact: precision 1.00 on all 17 smells; recall 1.00 on 16, Myste
 ## How it was checked
 Reviewed with a design critique (about 23/40 on the first draft, which led to the rebuild), then the new build was checked at 1440 and 390 px, in both themes: no horizontal overflow, text contrast at or above 4.5:1 in the dark theme (and in the light theme after darkening the orange), keyboard-operable tabs, working copy buttons, no console errors, all internal links valid. Two bugs found and fixed along the way: a long command overflowing its column, and a label attribute on `<body>` that was mistaken for a copy button.
 
+## Final review
+An independent finish review (screenshots at 1440 and 390 px, taken in a real browser with reduced motion) returned six material fixes, all applied and re-scored as resolved: no orange kicker above card titles; the 17 cryptic recall chips replaced by plain text; code snippets no longer clipped on phones; all 17 smells visible on phones; a sourced closing line instead of an install-time claim; one consistent spelling of the advisor's name. Not covered by that review: the Portuguese page and the light theme were checked only by measurement (contrast), not by eye.
+
 ## Known gaps / ideas
 - The social image `docs/assets/og.png` was drawn with system fonts, so it does not use the site's typefaces.
 - Not done: a real-screenshots section (decided against), a full accessibility audit with a screen reader.
